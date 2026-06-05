@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="100%" height="100%" fill="#fbfaf8"/>
+<text x="450.0" y="32" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#202124">Mean Days Since Last Visit by Churn</text>
+<line x1="90" y1="385" x2="865" y2="385" stroke="#444"/>
+<line x1="90" y1="60" x2="90" y2="385" stroke="#444"/>
+<line x1="90" y1="385.0" x2="865" y2="385.0" stroke="#e7e1d8"/>
+<text x="80" y="389.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.00</text>
+<line x1="90" y1="320.0" x2="865" y2="320.0" stroke="#e7e1d8"/>
+<text x="80" y="324.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">5.31</text>
+<line x1="90" y1="255.0" x2="865" y2="255.0" stroke="#e7e1d8"/>
+<text x="80" y="259.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">10.62</text>
+<line x1="90" y1="190.0" x2="865" y2="190.0" stroke="#e7e1d8"/>
+<text x="80" y="194.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">15.93</text>
+<line x1="90" y1="125.0" x2="865" y2="125.0" stroke="#e7e1d8"/>
+<text x="80" y="129.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">21.24</text>
+<line x1="90" y1="60.0" x2="865" y2="60.0" stroke="#e7e1d8"/>
+<text x="80" y="64.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">26.55</text>
+<text x="24" y="250.0" text-anchor="middle" transform="rotate(-90 24 250.0)" font-family="Arial" font-size="13" fill="#555">Days</text>
+<rect x="152.0" y="265.4" width="263.5" height="119.6" rx="3" fill="#2f6f6d"/>
+<text x="283.8" y="258.4" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">9.77</text>
+<text x="283.8" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 283.8 405)">Active</text>
+<rect x="539.5" y="60.0" width="263.5" height="325.0" rx="3" fill="#d7873b"/>
+<text x="671.2" y="53.0" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">26.55</text>
+<text x="671.2" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 671.2 405)">Churn</text>
+</svg>

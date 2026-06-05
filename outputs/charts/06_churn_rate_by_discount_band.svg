@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="100%" height="100%" fill="#fbfaf8"/>
+<text x="450.0" y="32" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#202124">Churn Rate by Recent Discount Band</text>
+<line x1="90" y1="385" x2="865" y2="385" stroke="#444"/>
+<line x1="90" y1="60" x2="90" y2="385" stroke="#444"/>
+<line x1="90" y1="385.0" x2="865" y2="385.0" stroke="#e7e1d8"/>
+<text x="80" y="389.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.00</text>
+<line x1="90" y1="320.0" x2="865" y2="320.0" stroke="#e7e1d8"/>
+<text x="80" y="324.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.17</text>
+<line x1="90" y1="255.0" x2="865" y2="255.0" stroke="#e7e1d8"/>
+<text x="80" y="259.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.34</text>
+<line x1="90" y1="190.0" x2="865" y2="190.0" stroke="#e7e1d8"/>
+<text x="80" y="194.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.51</text>
+<line x1="90" y1="125.0" x2="865" y2="125.0" stroke="#e7e1d8"/>
+<text x="80" y="129.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.68</text>
+<line x1="90" y1="60.0" x2="865" y2="60.0" stroke="#e7e1d8"/>
+<text x="80" y="64.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.84</text>
+<text x="24" y="250.0" text-anchor="middle" transform="rotate(-90 24 250.0)" font-family="Arial" font-size="13" fill="#555">Churn rate</text>
+<rect x="121.0" y="60.0" width="131.8" height="325.0" rx="3" fill="#2f6f6d"/>
+<text x="186.9" y="53.0" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.84</text>
+<text x="186.9" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 186.9 405)">0-5%</text>
+<rect x="314.8" y="211.4" width="131.8" height="173.6" rx="3" fill="#d7873b"/>
+<text x="380.6" y="204.4" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.45</text>
+<text x="380.6" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 380.6 405)">5-15%</text>
+<rect x="508.5" y="242.8" width="131.8" height="142.2" rx="3" fill="#536d9a"/>
+<text x="574.4" y="235.8" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.37</text>
+<text x="574.4" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 574.4 405)">15-30%</text>
+<rect x="702.2" y="218.2" width="131.8" height="166.8" rx="3" fill="#8d6a4f"/>
+<text x="768.1" y="211.2" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.43</text>
+<text x="768.1" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 768.1 405)">30%+</text>
+</svg>

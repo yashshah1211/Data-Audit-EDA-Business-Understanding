@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="100%" height="100%" fill="#fbfaf8"/>
+<text x="450.0" y="32" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#202124">Churn Rate by Support Issue Type</text>
+<line x1="90" y1="385" x2="865" y2="385" stroke="#444"/>
+<line x1="90" y1="60" x2="90" y2="385" stroke="#444"/>
+<line x1="90" y1="385.0" x2="865" y2="385.0" stroke="#e7e1d8"/>
+<text x="80" y="389.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.00</text>
+<line x1="90" y1="320.0" x2="865" y2="320.0" stroke="#e7e1d8"/>
+<text x="80" y="324.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.09</text>
+<line x1="90" y1="255.0" x2="865" y2="255.0" stroke="#e7e1d8"/>
+<text x="80" y="259.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.18</text>
+<line x1="90" y1="190.0" x2="865" y2="190.0" stroke="#e7e1d8"/>
+<text x="80" y="194.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.27</text>
+<line x1="90" y1="125.0" x2="865" y2="125.0" stroke="#e7e1d8"/>
+<text x="80" y="129.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.36</text>
+<line x1="90" y1="60.0" x2="865" y2="60.0" stroke="#e7e1d8"/>
+<text x="80" y="64.0" text-anchor="end" font-family="Arial" font-size="12" fill="#555">0.45</text>
+<text x="24" y="250.0" text-anchor="middle" transform="rotate(-90 24 250.0)" font-family="Arial" font-size="13" fill="#555">Churn rate</text>
+<rect x="107.7" y="60.0" width="75.3" height="325.0" rx="3" fill="#2f6f6d"/>
+<text x="145.4" y="53.0" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.45</text>
+<text x="145.4" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 145.4 405)">product_reaction</text>
+<rect x="218.4" y="61.8" width="75.3" height="323.2" rx="3" fill="#d7873b"/>
+<text x="256.1" y="54.8" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.45</text>
+<text x="256.1" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 256.1 405)">wrong_item</text>
+<rect x="329.1" y="66.3" width="75.3" height="318.7" rx="3" fill="#536d9a"/>
+<text x="366.8" y="59.3" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.44</text>
+<text x="366.8" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 366.8 405)">payment_issue</text>
+<rect x="439.9" y="69.6" width="75.3" height="315.4" rx="3" fill="#8d6a4f"/>
+<text x="477.5" y="62.6" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.44</text>
+<text x="477.5" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 477.5 405)">general_query</text>
+<rect x="550.6" y="71.0" width="75.3" height="314.0" rx="3" fill="#6d8f45"/>
+<text x="588.2" y="64.0" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.43</text>
+<text x="588.2" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 588.2 405)">damaged_item</text>
+<rect x="661.3" y="74.1" width="75.3" height="310.9" rx="3" fill="#9b5b70"/>
+<text x="698.9" y="67.1" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.43</text>
+<text x="698.9" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 698.9 405)">refund_delay</text>
+<rect x="772.0" y="75.5" width="75.3" height="309.5" rx="3" fill="#4c7f9f"/>
+<text x="809.6" y="68.5" text-anchor="middle" font-family="Arial" font-size="12" fill="#222">0.43</text>
+<text x="809.6" y="405" text-anchor="middle" font-family="Arial" font-size="12" fill="#333" transform="rotate(-35 809.6 405)">late_delivery</text>
+</svg>
