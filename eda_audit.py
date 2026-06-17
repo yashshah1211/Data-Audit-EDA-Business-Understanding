@@ -75,19 +75,66 @@ def main():
         "invalid_discount_rows": int(((orders.discount_pct < 0) | (orders.discount_pct > 1)).sum()),
         "invalid_rating_rows": int(((orders.rating.dropna() < 1) | (orders.rating.dropna() > 5)).sum()),
     }
+    treatment_recs = (
+        "## Data Quality Treatment Recommendations\n\n"
+        "1. **Missing values in `loyalty_tier` (57.75%)**:\n"
+        "   - *Treatment*: Impute missing values with a new category label `'Not Enrolled'`. Since enrollment is optional, nulls represent non-participation, which carries business meaning. Do not drop these rows.\n\n"
+        "2. **Missing values in `skin_type` (16.71%)**:\n"
+        "   - *Treatment*: Impute missing values with a new category label `'Not Provided'`. This preserves the missingness signal which could itself be correlated with lower engagement/churn.\n\n"
+        "3. **Missing ratings in `orders.csv` (0.8%)**:\n"
+        "   - *Treatment*: Fill missing ratings with the customer's average rating or the global average rating (3.82) when calculating features, or ignore them when computing average customer ratings (Pandas `.mean()` handles this automatically).\n\n"
+        "4. **Duplicate-like orders (`_DUP` suffixes)**:\n"
+        "   - *Treatment*: Deduplicate by removing the `_DUP` suffix and dropping duplicate entries based on `order_id` to avoid double-counting order counts and monetary spend.\n\n"
+        "5. **Outlier order values (`gross_amount` up to ₹24,789)**:\n"
+        "   - *Treatment*: These represent extremely high spend values. Apply a log-transform or cap the spend at the 99th percentile (₹7,500) during feature scaling to prevent them from distorting gradient updates or model coefficients.\n\n"
+        "6. **Post-snapshot orders**:\n"
+        "   - *Treatment*: Exclude all rows with `order_date > 2025-09-30` from model feature building to prevent target leakage.\n"
+    )
     (ROOT / "data_quality_report.md").write_text(
         "# Data Quality Report\n\n"
         f"Snapshot date: `{SNAPSHOT.date()}`. Exclude post-snapshot orders from model inputs.\n\n"
         "## Missing Values\n\n" + md_table(pd.DataFrame(missing)) + "\n\n"
         "## Join Audit\n\n" + md_table(pd.DataFrame(joins)) + "\n\n"
-        "## Data Quality Checks\n\n```json\n" + json.dumps(checks, indent=2) + "\n```\n",
+        "## Data Quality Checks\n\n```json\n" + json.dumps(checks, indent=2) + "\n```\n\n" + treatment_recs,
         encoding="utf-8",
     )
     churn_counts = labels.churn_next_60d.value_counts().sort_index()
     bar_svg(CHARTS / "01_churn_distribution.svg", "Churn Distribution", ["Active", "Churn"], [churn_counts.get(0, 0), churn_counts.get(1, 0)])
+    
+    pre_orders = orders[orders.order_date <= SNAPSHOT].copy()
+    monthly = pre_orders.order_date.dt.to_period("M").value_counts().sort_index()
+    bar_svg(CHARTS / "02_pre_snapshot_orders_by_month.svg", "Pre-Snapshot Orders by Month", [str(m) for m in monthly.index], list(monthly.values))
+    
     recency = snapshot.groupby("churn_next_60d").recency_days.mean()
     bar_svg(CHARTS / "03_mean_recency_by_churn.svg", "Mean Recency by Churn", ["Active", "Churn"], [recency.get(0, 0), recency.get(1, 0)])
-    print("EDA audit regenerated.")
+    
+    last_visit = snapshot.groupby("churn_next_60d").last_visit_days_ago.mean()
+    bar_svg(CHARTS / "04_mean_last_visit_by_churn.svg", "Mean Days Since Last Visit by Churn", ["Active", "Churn"], [last_visit.get(0, 0), last_visit.get(1, 0)])
+    
+    t_labels = tickets.merge(labels, on="customer_id")
+    issue_churn = t_labels.groupby("issue_type").churn_next_60d.mean().sort_values(ascending=False)
+    bar_svg(CHARTS / "05_churn_rate_by_issue_type.svg", "Churn Rate by Support Issue Type", list(issue_churn.index), list(issue_churn.values))
+    
+    def get_disc_band(d):
+        if d <= 0.05: return "0-5%"
+        if d <= 0.15: return "5-15%"
+        if d <= 0.30: return "15-30%"
+        return "30%+"
+    snapshot["disc_band"] = snapshot.avg_discount_pct_180d.apply(get_disc_band)
+    band_order = ["0-5%", "5-15%", "15-30%", "30%+"]
+    disc_churn = snapshot.groupby("disc_band").churn_next_60d.mean().reindex(band_order)
+    bar_svg(CHARTS / "06_churn_rate_by_discount_band.svg", "Churn Rate by Recent Discount Band", list(disc_churn.index), list(disc_churn.values))
+    
+    def get_ret_band(r):
+        if r == 0: return "No returns"
+        if r <= 0.2: return "0-20%"
+        return "20%+"
+    snapshot["ret_band"] = snapshot.return_rate_180d.apply(get_ret_band)
+    ret_order = ["No returns", "0-20%", "20%+"]
+    ret_churn = snapshot.groupby("ret_band").churn_next_60d.mean().reindex(ret_order)
+    bar_svg(CHARTS / "07_churn_rate_by_return_rate.svg", "Churn Rate by Return Rate", list(ret_churn.index), list(ret_churn.values))
+
+    print("EDA audit regenerated (all 7 charts and treatment recommendations updated).")
 
 
 if __name__ == "__main__":

@@ -34,3 +34,23 @@ Snapshot date: `2025-09-30`. Exclude post-snapshot orders from model inputs.
   "invalid_rating_rows": 0
 }
 ```
+
+## Data Quality Treatment Recommendations
+
+1. **Missing values in `loyalty_tier` (57.75%)**:
+   - *Treatment*: Impute missing values with a new category label `'Not Enrolled'`. Since enrollment is optional, nulls represent non-participation, which carries business meaning. Do not drop these rows.
+
+2. **Missing values in `skin_type` (16.71%)**:
+   - *Treatment*: Impute missing values with a new category label `'Not Provided'`. This preserves the missingness signal which could itself be correlated with lower engagement/churn.
+
+3. **Missing ratings in `orders.csv` (0.8%)**:
+   - *Treatment*: Fill missing ratings with the customer's average rating or the global average rating (3.82) when calculating features, or ignore them when computing average customer ratings (Pandas `.mean()` handles this automatically).
+
+4. **Duplicate-like orders (`_DUP` suffixes)**:
+   - *Treatment*: Deduplicate by removing the `_DUP` suffix and dropping duplicate entries based on `order_id` to avoid double-counting order counts and monetary spend.
+
+5. **Outlier order values (`gross_amount` up to ₹24,789)**:
+   - *Treatment*: These represent extremely high spend values. Apply a log-transform or cap the spend at the 99th percentile (₹7,500) during feature scaling to prevent them from distorting gradient updates or model coefficients.
+
+6. **Post-snapshot orders**:
+   - *Treatment*: Exclude all rows with `order_date > 2025-09-30` from model feature building to prevent target leakage.
